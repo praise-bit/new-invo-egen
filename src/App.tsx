@@ -494,14 +494,11 @@ export default function App() {
   const [invoiceNum, setInvoiceNum] =
     useState("0627");
 
-  const [day, setDay] =
-    useState(pad(today.getDate()));
+  const [day, setDay] = useState("");
 
-  const [month, setMonth] =
-    useState(pad(today.getMonth() + 1));
+  const [month, setMonth] = useState("");
 
-  const [year, setYear] =
-    useState(String(today.getFullYear()));
+  const [year, setYear] = useState("");
 
   const [clientName, setClientName] =
     useState("");
@@ -634,14 +631,11 @@ export default function App() {
      WAYBILL – TOP DATE (DAY / MONTH / YEAR)
   ===================================================== */
 
-  const [waybillDay, setWaybillDay] =
-    useState(pad(today.getDate()));
+  const [waybillDay, setWaybillDay] = useState("");
 
-  const [waybillMonth, setWaybillMonth] =
-    useState(pad(today.getMonth() + 1));
+  const [waybillMonth, setWaybillMonth] = useState("");
 
-  const [waybillYear, setWaybillYear] =
-    useState(String(today.getFullYear()));
+  const [waybillYear, setWaybillYear] = useState("");
 
   const documentRef = useRef(null);
   const stageRef = useRef(null);

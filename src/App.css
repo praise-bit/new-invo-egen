@@ -2044,3 +2044,38 @@ img[src*="signature"] {
   max-height: none !important;
   object-fit: fill !important;
 }
+
+/* ===== DATE POSITIONS v2 (added by upgrade) =====
+   Measured from the real templates. Each date part is centred
+   in its gap of the  DATE: __ / __ / __  box.
+   Move a part with left/top; it stays centred on its width. */
+
+/* invoice */
+.overlay.date-day,
+.overlay.date-month,
+.overlay.date-year {
+  top: 248px !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+}
+.overlay.date-day { left: 105px !important; width: 36px !important; font-size: 17px !important; }
+.overlay.date-month { left: 147px !important; width: 40px !important; }
+.overlay.date-year { left: 202px !important; width: 60px !important; }
+
+/* waybill */
+.overlay.waybill-top-day,
+.overlay.waybill-top-month,
+.overlay.waybill-top-year {
+  position: absolute !important;
+  top: 376px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  z-index: 21 !important;
+}
+.overlay.waybill-top-day { left: 545px !important; width: 24px !important; font-size: 14px !important; }
+.overlay.waybill-top-month { left: 575px !important; width: 40px !important; }
+.overlay.waybill-top-year { left: 619px !important; width: 60px !important; }

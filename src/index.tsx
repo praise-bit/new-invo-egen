@@ -11,12 +11,13 @@ root.render(
   </React.StrictMode>
 );
 
-if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register(`${process.env.PUBLIC_URL}/service-worker.js`);
+    navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => regs.forEach((r) => r.update()));
   });
 }
-
 if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register(`${process.env.PUBLIC_URL}/service-worker.js`);

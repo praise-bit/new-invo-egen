@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.e7b3e795.css",
-    "main.js": "/static/js/main.d9531fa1.js",
+    "main.css": "/static/css/main.d24f8833.css",
+    "main.js": "/static/js/main.c1ed0bc6.js",
     "static/js/881.80c818d5.chunk.js": "/static/js/881.80c818d5.chunk.js",
     "static/js/239.17020ed6.chunk.js": "/static/js/239.17020ed6.chunk.js",
     "static/js/396.3c6f0c9c.chunk.js": "/static/js/396.3c6f0c9c.chunk.js",
@@ -9,8 +9,8 @@
     "static/js/455.98ed560a.chunk.js": "/static/js/455.98ed560a.chunk.js",
     "service-worker.js": "/service-worker.js",
     "index.html": "/index.html",
-    "main.e7b3e795.css.map": "/static/css/main.e7b3e795.css.map",
-    "main.d9531fa1.js.map": "/static/js/main.d9531fa1.js.map",
+    "main.d24f8833.css.map": "/static/css/main.d24f8833.css.map",
+    "main.c1ed0bc6.js.map": "/static/js/main.c1ed0bc6.js.map",
     "881.80c818d5.chunk.js.map": "/static/js/881.80c818d5.chunk.js.map",
     "239.17020ed6.chunk.js.map": "/static/js/239.17020ed6.chunk.js.map",
     "396.3c6f0c9c.chunk.js.map": "/static/js/396.3c6f0c9c.chunk.js.map",
@@ -18,7 +18,7 @@
     "455.98ed560a.chunk.js.map": "/static/js/455.98ed560a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.e7b3e795.css",
-    "static/js/main.d9531fa1.js"
+    "static/css/main.d24f8833.css",
+    "static/js/main.c1ed0bc6.js"
   ]
 }

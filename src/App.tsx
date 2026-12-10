@@ -444,6 +444,40 @@ const buildLetterDocument = (
   });
 };
 
+/* ===== Naira amount in words (added by upgrade) ===== */
+const nairaToWords = (value: string) => {
+  const cleaned = String(value || "").replace(/[^0-9.]/g, "");
+  if (!cleaned || isNaN(Number(cleaned))) return "";
+  const total = Math.round(Number(cleaned) * 100);
+  if (!(total > 0) || total > 1e17) return "";
+  const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+  const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+  const scales = ["", "Thousand", "Million", "Billion", "Trillion"];
+  const below1000 = (n: number) => {
+    const h = Math.floor(n / 100);
+    const r = n % 100;
+    const hundred = h ? ones[h] + " Hundred" + (r ? " And " : "") : "";
+    const rest = r < 20 ? ones[r] : tens[Math.floor(r / 10)] + (r % 10 ? "-" + ones[r % 10] : "");
+    return hundred + rest;
+  };
+  const convert = (n: number) => {
+    const parts: string[] = [];
+    let i = 0;
+    while (n > 0) {
+      const chunk = n % 1000;
+      if (chunk) parts.unshift(below1000(chunk) + (scales[i] ? " " + scales[i] : ""));
+      n = Math.floor(n / 1000);
+      i += 1;
+    }
+    return parts.join(" ");
+  };
+  const naira = Math.floor(total / 100);
+  const kobo = total % 100;
+  const nairaPart = naira ? convert(naira) + " Naira" : "";
+  const koboPart = kobo ? convert(kobo) + " Kobo" : "";
+  return [nairaPart, koboPart].filter(Boolean).join(", ") + " Only";
+};
+
 export default function App() {
   const today = new Date();
 
@@ -595,6 +629,19 @@ export default function App() {
   /* =====================================================
      DOCUMENT / SCALING
   ===================================================== */
+
+  /* =====================================================
+     WAYBILL – TOP DATE (DAY / MONTH / YEAR)
+  ===================================================== */
+
+  const [waybillDay, setWaybillDay] =
+    useState(pad(today.getDate()));
+
+  const [waybillMonth, setWaybillMonth] =
+    useState(pad(today.getMonth() + 1));
+
+  const [waybillYear, setWaybillYear] =
+    useState(String(today.getFullYear()));
 
   const documentRef = useRef(null);
   const stageRef = useRef(null);
@@ -1085,7 +1132,7 @@ export default function App() {
     const updated: WaybillItem[] = [
       {
         number: waybillNum,
-        date: "",
+        date: `${waybillDay}/${waybillMonth}/${waybillYear}`,
         clientName:
           waybillClientName,
         item: firstLine.item,
@@ -1136,6 +1183,15 @@ export default function App() {
     item: WaybillItem
   ) => {
     setWaybillNum(item.number);
+
+    const [savedDay, savedMonth, savedYear] =
+      String(item.date || "").split("/");
+
+    if (savedDay && savedMonth && savedYear) {
+      setWaybillDay(savedDay);
+      setWaybillMonth(savedMonth);
+      setWaybillYear(savedYear);
+    }
     setWaybillClientName(
       item.clientName
     );
@@ -2017,6 +2073,18 @@ export default function App() {
                       {waybillNum}
                     </div>
 
+                    <div className="overlay waybill-top-day">
+                      {waybillDay}
+                    </div>
+
+                    <div className="overlay waybill-top-month">
+                      {waybillMonth}
+                    </div>
+
+                    <div className="overlay waybill-top-year">
+                      {waybillYear}
+                    </div>
+
                     <div className="overlay waybill-client">
                       {waybillClientName}
                     </div>
@@ -2198,6 +2266,26 @@ export default function App() {
                 />
 
                 <label className="label">
+                  Date (Day / Month / Year)
+                </label>
+
+                <div className="row">
+
+                  <input className="input" placeholder="DD" maxLength={2}
+                    value={day}
+                    onChange={(e) => setDay(e.target.value)} />
+
+                  <input className="input" placeholder="MM" maxLength={2}
+                    value={month}
+                    onChange={(e) => setMonth(e.target.value)} />
+
+                  <input className="input" placeholder="YYYY" maxLength={4}
+                    value={year}
+                    onChange={(e) => setYear(e.target.value)} />
+
+                </div>
+
+                <label className="label">
                   Client Name
                 </label>
 
@@ -2364,11 +2452,7 @@ export default function App() {
                 <input
                   className="input"
                   value={grandTotal}
-                  onChange={(e) =>
-                    setGrandTotal(
-                      e.target.value
-                    )
-                  }
+                  onChange={(e) => { setGrandTotal(e.target.value); setAmountInWords(nairaToWords(e.target.value)); }}
                 />
 
                 <label className="label">
@@ -2402,9 +2486,7 @@ export default function App() {
                   <button
                     type="button"
                     className="btn clear"
-                    onClick={
-                      clearInvoiceFields
-                    }
+                    onClick={() => { if (window.confirm("Clear all invoice fields?")) { clearInvoiceFields(); } }}
                   >
                     Clear
                   </button>
@@ -2865,9 +2947,7 @@ export default function App() {
                   <button
                     type="button"
                     className="btn clear"
-                    onClick={
-                      clearLetterFields
-                    }
+                    onClick={() => { if (window.confirm("Clear all letter fields?")) { clearLetterFields(); } }}
                   >
                     Clear
                   </button>
@@ -2960,6 +3040,26 @@ export default function App() {
                     )
                   }
                 />
+
+                <label className="label">
+                  Date (Day / Month / Year)
+                </label>
+
+                <div className="row">
+
+                  <input className="input" placeholder="DD" maxLength={2}
+                    value={waybillDay}
+                    onChange={(e) => setWaybillDay(e.target.value)} />
+
+                  <input className="input" placeholder="MM" maxLength={2}
+                    value={waybillMonth}
+                    onChange={(e) => setWaybillMonth(e.target.value)} />
+
+                  <input className="input" placeholder="YYYY" maxLength={4}
+                    value={waybillYear}
+                    onChange={(e) => setWaybillYear(e.target.value)} />
+
+                </div>
 
                 <label className="label">
                   Client Name / TO
@@ -3255,9 +3355,7 @@ export default function App() {
                   <button
                     type="button"
                     className="btn clear"
-                    onClick={
-                      clearWaybillFields
-                    }
+                    onClick={() => { if (window.confirm("Clear all waybill fields?")) { clearWaybillFields(); } }}
                   >
                     Clear
                   </button>

@@ -1,20 +1,13 @@
 /* eslint-disable no-restricted-globals */
-import { clientsClaim } from "workbox-core";
-import { precacheAndRoute, createHandlerBoundToURL } from "workbox-precaching";
-import { registerRoute, NavigationRoute } from "workbox-routing";
-
-clientsClaim();
-
-precacheAndRoute([
-  ...self.__WB_MANIFEST,
-  { url: "/invoice_canvas.jpeg", revision: "1" },
-  { url: "/waybill_canvas.jpeg", revision: "1" },
-  { url: "/letter_canvas.jpeg", revision: "1" },
-  { url: "/signature.png", revision: "1" },
-]);
-
-registerRoute(new NavigationRoute(createHandlerBoundToURL("/index.html")));
-
-self.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+/* KILL-SWITCH: removes the old offline cache so the newest version always loads. */
+const _manifest = self.__WB_MANIFEST;
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((clients) => clients.forEach((client) => client.navigate(client.url)))
+  );
 });
